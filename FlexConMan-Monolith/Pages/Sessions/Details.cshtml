@@ -1,0 +1,96 @@
+﻿@page
+@model FlexConMan_Monolith.Pages.Sessions.DetailsModel
+
+@{
+    ViewData["Title"] = "Session Details";
+    var isUser = User.IsInRole("USER");
+}
+
+<h1>Details</h1>
+@if (Model.TicketsSold >= Model.RoomSeatCount && Model.RoomSeatCount > 0)
+{
+    <div class="sold-out-banner">
+        Sold out
+    </div>
+}
+
+<div>
+    <h4>Session</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Session.Datetime)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Session.Datetime)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Session.Room)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Session.Room.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Session.Conference)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Session.Conference.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Session.Presentation)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Session.Presentation.Title)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Session.Presentation.Speaker)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Session.Presentation.Speaker)
+        </dd>
+        <dt class="col-sm-2">
+            Room Seats
+        </dt>
+        <dd class="col-sm-10">
+            @Model.RoomSeatCount
+        </dd>
+        <dt class="col-sm-2">
+            Tickets Sold
+        </dt>
+        <dd class="col-sm-10">
+            @Model.TicketsSold
+        </dd>
+    </dl>
+</div>
+<div>
+    @if (!isUser)
+    {
+        @if (Model.Session != null)
+        {
+            <a asp-page="./Edit" asp-route-id="@Model.Session.SessionId">Edit</a> @:|
+        }
+        else
+        {
+            <span>No conference details available.</span> @:|
+        }
+    }
+    <a asp-page="./Index">Back to List</a>
+</div>
+<style>
+    .sold-out-banner {
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-25deg);
+    background: #dc3545;
+    color: #fff;
+    font-size: 3rem;
+    font-weight: bold;
+    padding: 1rem 3rem;
+    z-index: 9999;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    opacity: 0.85;
+    pointer-events: none;
+    text-align: center;
+}
+</style>
