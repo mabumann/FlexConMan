@@ -1,0 +1,46 @@
+@page
+@model FlexConMan.Bff.Pages.Conferences.CreateModel
+@{
+    ViewData["Title"] = "Create Conference";
+}
+
+<h1>Create Conference</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="Input.Name" class="control-label">Name</label>
+                <input asp-for="Input.Name" class="form-control" />
+                <span asp-validation-for="Input.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Input.CcId" class="control-label">Conference Center</label>
+                <select asp-for="Input.CcId" asp-items="Model.ConferenceCenters" class="form-control">
+                    <option value="">-- Select Conference Center --</option>
+                </select>
+                <span asp-validation-for="Input.CcId" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Input.DateFrom" class="control-label">Start Date</label>
+                <input asp-for="Input.DateFrom" class="form-control" type="date" />
+                <span asp-validation-for="Input.DateFrom" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Input.DateTo" class="control-label">End Date</label>
+                <input asp-for="Input.DateTo" class="form-control" type="date" />
+                <span asp-validation-for="Input.DateTo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+                <a asp-page="./Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

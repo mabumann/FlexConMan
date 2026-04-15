@@ -1,0 +1,45 @@
+@page
+@model FlexConMan.Bff.Pages.ConferenceCenters.IndexModel
+@{
+    ViewData["Title"] = "Conference Centers";
+}
+
+<h1>Conference Centers</h1>
+
+@if (User.IsInRole("ADMIN"))
+{
+    <p>
+        <a asp-page="Create" class="btn btn-primary">Create New</a>
+    </p>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>City</th>
+            <th>Email</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ConferenceCenters)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.City</td>
+                <td>@item.Email</td>
+                <td>
+                    <a asp-page="./Details" asp-route-id="@item.CcId">Details</a>
+                    @if (User.IsInRole("ADMIN"))
+                    {
+                        <text> | </text>
+                        <a asp-page="./Edit" asp-route-id="@item.CcId">Edit</a>
+                        <text> | </text>
+                        <a asp-page="./Delete" asp-route-id="@item.CcId">Delete</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

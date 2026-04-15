@@ -1,0 +1,54 @@
+@page "{id:int}"
+@model FlexConMan.Bff.Pages.ConferenceCenters.DetailsModel
+@{
+    ViewData["Title"] = "Conference Center Details";
+}
+
+<h1>@Model.ConferenceCenter.Name</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">City</dt>
+            <dd class="col-sm-9">@Model.ConferenceCenter.City</dd>
+
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@Model.ConferenceCenter.Email</dd>
+        </dl>
+    </div>
+</div>
+
+<h2>Rooms</h2>
+
+@if (Model.Rooms.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Number of Seats</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var room in Model.Rooms)
+            {
+                <tr>
+                    <td>@room.Name</td>
+                    <td>@room.NumberOfSeats</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No rooms configured.</p>
+}
+
+<div>
+    @if (User.IsInRole("ADMIN"))
+    {
+        <a asp-page="./Edit" asp-route-id="@Model.ConferenceCenter.CcId" class="btn btn-primary">Edit</a>
+    }
+    <a asp-page="./Index" class="btn btn-secondary">Back to List</a>
+</div>

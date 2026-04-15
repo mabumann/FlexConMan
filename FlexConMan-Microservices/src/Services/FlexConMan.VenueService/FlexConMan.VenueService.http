@@ -1,0 +1,6 @@
+@FlexConMan.VenueService_HostAddress = http://localhost:5030
+
+GET {{FlexConMan.VenueService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

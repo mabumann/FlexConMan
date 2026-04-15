@@ -1,0 +1,87 @@
+@page "{id:int}"
+@model FlexConMan.Bff.Pages.Conferences.DetailsModel
+@{
+    ViewData["Title"] = "Conference Details";
+}
+
+<h1>@Model.Conference.Name</h1>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+<div class="card mb-4">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Conference Center</dt>
+            <dd class="col-sm-9">@Model.Conference.ConferenceCenterName</dd>
+
+            <dt class="col-sm-3">Start Date</dt>
+            <dd class="col-sm-9">@Model.Conference.DateFrom.ToString("yyyy-MM-dd")</dd>
+
+            <dt class="col-sm-3">End Date</dt>
+            <dd class="col-sm-9">@Model.Conference.DateTo.ToString("yyyy-MM-dd")</dd>
+        </dl>
+    </div>
+</div>
+
+<h2>Sessions</h2>
+
+@if (Model.Sessions.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Presentation</th>
+                <th>Room</th>
+                <th>Date/Time</th>
+                <th>Available Tickets</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var session in Model.Sessions)
+            {
+                var contingent = Model.SessionContingents.GetValueOrDefault(session.SessionId);
+                <tr>
+                    <td>@session.PresentationTitle</td>
+                    <td>@session.RoomName</td>
+                    <td>@session.Datetime.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@(contingent?.RemainingOnlineQuota ?? session.RemainingOnlineQuota ?? 0)</td>
+                    <td>
+                        @{
+                            var userTicketCount = Model.UserTicketsBySession.GetValueOrDefault(session.SessionId, 0);
+                        }
+                        @if (userTicketCount > 0)
+                        {
+                            <span class="badge bg-success">You already have @userTicketCount ticket(s)</span>
+                        }
+                        else if ((contingent?.RemainingOnlineQuota ?? session.RemainingOnlineQuota ?? 0) > 0)
+                        {
+                            <form method="post" asp-page-handler="Buy" class="d-inline">
+                                <input type="hidden" name="sessionId" value="@session.SessionId" />
+                                <div class="input-group input-group-sm" style="width: 180px;">
+                                    <input type="number" name="ticketCount" value="1" min="1" max="@(contingent?.RemainingOnlineQuota ?? session.RemainingOnlineQuota ?? 1)" class="form-control" />
+                                    <button type="submit" class="btn btn-primary btn-sm">Buy</button>
+                                </div>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Sold Out</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No sessions scheduled yet.</p>
+}
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>

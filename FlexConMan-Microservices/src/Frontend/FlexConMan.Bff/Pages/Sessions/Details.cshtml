@@ -1,0 +1,45 @@
+@page "{id:int}"
+@model FlexConMan.Bff.Pages.Sessions.DetailsModel
+@{
+    ViewData["Title"] = "Session Details";
+}
+
+<h1>Session Details</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Conference</dt>
+            <dd class="col-sm-9">@Model.Session.ConferenceName</dd>
+
+            <dt class="col-sm-3">Presentation</dt>
+            <dd class="col-sm-9">@Model.Session.PresentationTitle</dd>
+
+            <dt class="col-sm-3">Speaker</dt>
+            <dd class="col-sm-9">@Model.Session.Speaker</dd>
+
+            <dt class="col-sm-3">Room</dt>
+            <dd class="col-sm-9">@Model.Session.RoomName</dd>
+
+            <dt class="col-sm-3">Date/Time</dt>
+            <dd class="col-sm-9">@Model.Session.Datetime.ToString("yyyy-MM-dd HH:mm")</dd>
+
+            @if (Model.Contingent != null)
+            {
+                <dt class="col-sm-3">Online Tickets Available</dt>
+                <dd class="col-sm-9">@Model.Contingent.RemainingOnlineQuota</dd>
+
+                <dt class="col-sm-3">Box Office Tickets Available</dt>
+                <dd class="col-sm-9">@Model.Contingent.RemainingBoxofficeQuota</dd>
+            }
+        </dl>
+    </div>
+</div>
+
+<div>
+    @if (User.IsInRole("ADMIN"))
+    {
+        <a asp-page="./Edit" asp-route-id="@Model.Session.SessionId" class="btn btn-primary">Edit</a>
+    }
+    <a asp-page="./Index" class="btn btn-secondary">Back to List</a>
+</div>

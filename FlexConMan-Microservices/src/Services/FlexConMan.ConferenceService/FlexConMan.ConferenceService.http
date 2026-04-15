@@ -1,0 +1,6 @@
+@FlexConMan.ConferenceService_HostAddress = http://localhost:5126
+
+GET {{FlexConMan.ConferenceService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

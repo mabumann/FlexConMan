@@ -1,0 +1,25 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Frontend/">
+    <Project Path="src/Frontend/FlexConMan.Bff/FlexConMan.Bff.csproj" />
+  </Folder>
+  <Folder Name="/src/Gateway/">
+    <Project Path="src/Gateway/FlexConMan.ApiGateway/FlexConMan.ApiGateway.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/">
+    <Project Path="src/Services/FlexConMan.ConferenceService/FlexConMan.ConferenceService.csproj" />
+    <Project Path="src/Services/FlexConMan.IdentityService/FlexConMan.IdentityService.csproj" />
+    <Project Path="src/Services/FlexConMan.TicketingService/FlexConMan.TicketingService.csproj" />
+    <Project Path="src/Services/FlexConMan.VenueService/FlexConMan.VenueService.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/FlexConMan.Shared.Contracts/FlexConMan.Shared.Contracts.csproj" />
+    <Project Path="src/Shared/FlexConMan.Shared.Infrastructure/FlexConMan.Shared.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FlexConMan.IdentityService.Tests/FlexConMan.IdentityService.Tests.csproj" />
+    <Project Path="tests/FlexConMan.VenueService.Tests/FlexConMan.VenueService.Tests.csproj" />
+    <Project Path="tests/FlexConMan.ConferenceService.Tests/FlexConMan.ConferenceService.Tests.csproj" />
+    <Project Path="tests/FlexConMan.TicketingService.Tests/FlexConMan.TicketingService.Tests.csproj" />
+  </Folder>
+</Solution>

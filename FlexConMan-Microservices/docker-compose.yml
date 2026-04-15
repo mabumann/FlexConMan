@@ -1,0 +1,168 @@
+services:
+  # Infrastructure
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: flexconman-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: rabbitmq-diagnostics check_running
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - flexconman-network
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: .
+      dockerfile: src/Gateway/FlexConMan.ApiGateway/Dockerfile
+    container_name: flexconman-gateway
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - OCELOT_CONFIG=ocelot.docker.json
+      - JwtSettings__Secret=FlexConManSuperSecretKeyForJWTTokenGeneration2024!
+      - JwtSettings__Issuer=FlexConMan
+      - JwtSettings__Audience=FlexConMan
+    depends_on:
+      - identity-service
+      - venue-service
+      - conference-service
+      - ticketing-service
+    networks:
+      - flexconman-network
+
+  # Identity Service
+  identity-service:
+    build:
+      context: .
+      dockerfile: src/Services/FlexConMan.IdentityService/Dockerfile
+    container_name: flexconman-identity
+    ports:
+      - "5001:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Data Source=/data/FlexConManIdentity.sqlite
+      - JwtSettings__Secret=FlexConManSuperSecretKeyForJWTTokenGeneration2024!
+      - JwtSettings__Issuer=FlexConMan
+      - JwtSettings__Audience=FlexConMan
+      - RabbitMQ__Host=rabbitmq
+    volumes:
+      - identity_data:/data
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - flexconman-network
+
+  # Venue Service
+  venue-service:
+    build:
+      context: .
+      dockerfile: src/Services/FlexConMan.VenueService/Dockerfile
+    container_name: flexconman-venue
+    ports:
+      - "5002:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Data Source=/data/FlexConManVenue.sqlite
+      - JwtSettings__Secret=FlexConManSuperSecretKeyForJWTTokenGeneration2024!
+      - JwtSettings__Issuer=FlexConMan
+      - JwtSettings__Audience=FlexConMan
+      - RabbitMQ__Host=rabbitmq
+    volumes:
+      - venue_data:/data
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - flexconman-network
+
+  # Conference Service
+  conference-service:
+    build:
+      context: .
+      dockerfile: src/Services/FlexConMan.ConferenceService/Dockerfile
+    container_name: flexconman-conference
+    ports:
+      - "5003:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Data Source=/data/FlexConManConference.sqlite
+      - JwtSettings__Secret=FlexConManSuperSecretKeyForJWTTokenGeneration2024!
+      - JwtSettings__Issuer=FlexConMan
+      - JwtSettings__Audience=FlexConMan
+      - RabbitMQ__Host=rabbitmq
+      - Services__VenueService=http://venue-service:8080
+      - Services__TicketingService=http://ticketing-service:8080
+    volumes:
+      - conference_data:/data
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      venue-service:
+        condition: service_started
+    networks:
+      - flexconman-network
+
+  # Ticketing Service
+  ticketing-service:
+    build:
+      context: .
+      dockerfile: src/Services/FlexConMan.TicketingService/Dockerfile
+    container_name: flexconman-ticketing
+    ports:
+      - "5004:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Data Source=/data/FlexConManTicketing.sqlite
+      - JwtSettings__Secret=FlexConManSuperSecretKeyForJWTTokenGeneration2024!
+      - JwtSettings__Issuer=FlexConMan
+      - JwtSettings__Audience=FlexConMan
+      - RabbitMQ__Host=rabbitmq
+      - Services__ConferenceService=http://conference-service:8080
+    volumes:
+      - ticketing_data:/data
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      conference-service:
+        condition: service_started
+    networks:
+      - flexconman-network
+
+  # BFF (Frontend)
+  bff:
+    build:
+      context: .
+      dockerfile: src/Frontend/FlexConMan.Bff/Dockerfile
+    container_name: flexconman-bff
+    ports:
+      - "5005:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - Services__Gateway=http://api-gateway:8080
+    depends_on:
+      - api-gateway
+    networks:
+      - flexconman-network
+
+networks:
+  flexconman-network:
+    driver: bridge
+
+volumes:
+  rabbitmq_data:
+  identity_data:
+  venue_data:
+  conference_data:
+  ticketing_data:

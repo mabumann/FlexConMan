@@ -1,0 +1,6 @@
+@FlexConMan.TicketingService_HostAddress = http://localhost:5044
+
+GET {{FlexConMan.TicketingService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

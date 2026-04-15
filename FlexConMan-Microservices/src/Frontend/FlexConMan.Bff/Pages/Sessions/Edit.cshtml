@@ -1,0 +1,44 @@
+@page "{id:int}"
+@model FlexConMan.Bff.Pages.Sessions.EditModel
+@{
+    ViewData["Title"] = "Edit Session";
+}
+
+<h1>Edit Session</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Input.SessionId" />
+            <div class="form-group mb-3">
+                <label asp-for="Input.RoomId" class="control-label">Room</label>
+                <select asp-for="Input.RoomId" asp-items="Model.Rooms" class="form-control">
+                    <option value="">-- Select Room --</option>
+                </select>
+                <span asp-validation-for="Input.RoomId" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Input.PreId" class="control-label">Presentation</label>
+                <select asp-for="Input.PreId" asp-items="Model.Presentations" class="form-control">
+                    <option value="">-- Select Presentation --</option>
+                </select>
+                <span asp-validation-for="Input.PreId" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Input.Datetime" class="control-label">Date/Time</label>
+                <input asp-for="Input.Datetime" class="form-control" type="datetime-local" />
+                <span asp-validation-for="Input.Datetime" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+                <a asp-page="./Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

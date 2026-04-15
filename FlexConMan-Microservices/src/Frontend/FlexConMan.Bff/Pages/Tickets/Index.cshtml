@@ -1,0 +1,40 @@
+@page
+@model FlexConMan.Bff.Pages.Tickets.IndexModel
+@{
+    ViewData["Title"] = "My Tickets";
+}
+
+<h1>My Tickets</h1>
+
+@if (Model.Tickets.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Conference</th>
+                <th>Presentation</th>
+                <th>Session Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Tickets)
+            {
+                <tr>
+                    <td>@item.OrderId</td>
+                    <td>@item.ConferenceName</td>
+                    <td>@item.PresentationTitle</td>
+                    <td>@(item.SessionDateTime?.ToString("yyyy-MM-dd HH:mm") ?? "N/A")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>You haven't purchased any tickets yet.</p>
+}
+
+<div>
+    <a asp-page="/Conferences/Index">Browse Conferences</a>
+</div>
